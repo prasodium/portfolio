@@ -1,9 +1,44 @@
 // src/pages/Projects.jsx
-import React from 'react';
-import { FaGithub } from 'react-icons/fa';
+import React, { Suspense, lazy } from 'react';
+import { FaGithub, FaExternalLinkAlt, FaGoogleDrive } from 'react-icons/fa';
+import { useInView } from 'react-intersection-observer';
 import '../styles/Projects.css';
 
+const PcbViewer = lazy(() => import('../components/PcbViewer'));
+
 const projectsData = [
+  {
+    title: 'MicroMouse PCB',
+    model: `${import.meta.env.BASE_URL}pcb/micromouse`,
+    files: 'https://drive.google.com/drive/folders/1ctNjFcWI34YPBgGUiRdpDJIsOJ-hwXBF?usp=sharing',
+    description:
+      'A two-layer PCB I designed in EasyEDA for a micromouse maze-solving robot: ESP32 module, five IR wall-sensor inputs, a motor driver with connectors for two encoder motors, battery input with on-board power regulation, buzzer and buttons. Rendered here straight from the Gerber files: drag to spin it.',
+    pipeline: 'Schematic → Placement → 2-layer routing → Gerbers → Fabrication',
+    techStack: ['EasyEDA', 'PCB Design', 'ESP32', 'Embedded Systems'],
+    initials: 'MM',
+    artClass: 'art-8',
+  },
+  {
+    title: 'nova-bot',
+    repo: 'prasodium/nova-bot',
+    description:
+      'An ESP32 robot car with a cloud LLM brain: sees with a camera, navigates with encoder PID + IMU, obeys voice commands by name, and talks back.',
+    pipeline: 'Camera → Vision LLM planner → FastAPI backend → Encoder PID + IMU → Voice',
+    techStack: ['C++', 'ESP32', 'FastAPI', 'Vision LLM'],
+    initials: 'NB',
+    artClass: 'art-5',
+  },
+  {
+    title: 'MacGuard',
+    repo: 'prasodium/MacGuard',
+    url: 'https://prasodium.github.io/macguard-website/',
+    description:
+      'A native macOS anti-theft utility: while armed it watches the charger, and if unplugged it sounds an alarm, locks the screen, grabs the Mac\'s location and emails you instantly, then guides recovery with Find My.',
+    pipeline: 'Armed → Charger unplugged → Alarm + screen lock → Location → Email alert → Find My recovery',
+    techStack: ['Swift', 'SwiftUI', 'macOS', 'Brevo API'],
+    initials: 'MG',
+    artClass: 'art-7',
+  },
   {
     title: 'RetailFlow',
     repo: 'prasodium/RetailFlow',
@@ -35,26 +70,6 @@ const projectsData = [
     artClass: 'art-3',
   },
   {
-    title: 'agentshield',
-    repo: 'prasodium/agentshield',
-    description:
-      'An AI Agent Security Gateway and Red-Team Platform: a safety layer that inspects what autonomous agents do before they act, and probes them for weaknesses.',
-    pipeline: 'Agent request → Policy check → Red-team probes → Allow / block',
-    techStack: ['Python', 'LLM Agents', 'Security'],
-    initials: 'AS',
-    artClass: 'art-4',
-  },
-  {
-    title: 'nova-bot',
-    repo: 'prasodium/nova-bot',
-    description:
-      'An ESP32 robot car with a cloud LLM brain: sees with a camera, navigates with encoder PID + IMU, obeys voice commands by name, and talks back.',
-    pipeline: 'Camera → Vision LLM planner → FastAPI backend → Encoder PID + IMU → Voice',
-    techStack: ['C++', 'ESP32', 'FastAPI', 'Vision LLM'],
-    initials: 'NB',
-    artClass: 'art-5',
-  },
-  {
     title: 'edge-fire-detection',
     repo: 'prasodium/edge-fire-detection',
     description:
@@ -66,6 +81,38 @@ const projectsData = [
   },
 ];
 
+const ModelArt = ({ project }) => {
+  // Mount the WebGL viewer (and download three.js) only once the card is near the viewport.
+  const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '200px' });
+  return (
+    <div ref={ref} className={`project-art project-art-3d ${project.artClass}`}>
+      {inView ? (
+        <Suspense fallback={<span className="project-art-initials">{project.initials}</span>}>
+          <PcbViewer src={project.model} label={`Rotating 3D model of the ${project.title}`} />
+        </Suspense>
+      ) : (
+        <span className="project-art-initials">{project.initials}</span>
+      )}
+    </div>
+  );
+};
+
+const ProjectArt = ({ project }) => {
+  if (project.model) return <ModelArt project={project} />;
+  return (
+    <a
+      className={`project-art ${project.artClass}`}
+      href={`https://github.com/${project.repo}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${project.title} on GitHub`}
+    >
+      <span className="project-art-initials">{project.initials}</span>
+      <span className="project-art-repo">{project.repo}</span>
+    </a>
+  );
+};
+
 const Projects = () => {
   return (
     <section id="projects" className="section">
@@ -76,16 +123,7 @@ const Projects = () => {
       <div className="projects-grid">
         {projectsData.map((project) => (
           <div className="project-card" key={project.title}>
-            <a
-              className={`project-art ${project.artClass}`}
-              href={`https://github.com/${project.repo}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} on GitHub`}
-            >
-              <span className="project-art-initials">{project.initials}</span>
-              <span className="project-art-repo">{project.repo}</span>
-            </a>
+            <ProjectArt project={project} />
             <div className="project-content">
               <h3 className="project-title">{project.title}</h3>
               <p className="project-description">{project.description}</p>
@@ -99,14 +137,37 @@ const Projects = () => {
                 ))}
               </ul>
               <div className="project-links">
-                <a
-                  href={`https://github.com/${project.repo}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Source Code"
-                >
-                  <FaGithub />
-                </a>
+                {project.repo && (
+                  <a
+                    href={`https://github.com/${project.repo}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Source Code"
+                  >
+                    <FaGithub />
+                  </a>
+                )}
+                {project.files && (
+                  <a
+                    href={project.files}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Design files"
+                    title="Design files (Google Drive)"
+                  >
+                    <FaGoogleDrive />
+                  </a>
+                )}
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Live Site"
+                  >
+                    <FaExternalLinkAlt />
+                  </a>
+                )}
               </div>
             </div>
           </div>

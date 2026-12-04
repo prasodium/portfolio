@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw EasyEDA exports (rendered copies live in public/pcb/)
+3D model/

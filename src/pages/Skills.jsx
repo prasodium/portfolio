@@ -1,7 +1,8 @@
 // src/pages/Skills.jsx
 import React from 'react';
-import { SiTypescript, SiJavascript, SiPython, SiCplusplus, SiReact, SiElectron, SiNodedotjs, SiExpress, SiFastapi, SiPostgresql, SiSqlite, SiPrisma, SiOpenai, SiLangchain, SiGit, SiGithub, SiArduino, SiRaspberrypi, SiVitest } from 'react-icons/si';
+import { SiTypescript, SiJavascript, SiPython, SiCplusplus, SiReact, SiElectron, SiNodedotjs, SiExpress, SiFastapi, SiPostgresql, SiSqlite, SiPrisma, SiOpenai, SiLangchain, SiGit, SiGithub, SiArduino, SiRaspberrypi, SiVitest, SiEspressif, SiPlatformio, SiEasyeda, SiAutodesk } from 'react-icons/si';
 import { FaRobot } from 'react-icons/fa';
+import { MdSensors, MdCable } from 'react-icons/md';
 import '../styles/Skills.css';
 
 const skills = {
@@ -31,11 +32,22 @@ const skills = {
     { name: 'RAG', icon: null },
     { name: 'Prompt Engineering', icon: null },
   ],
-  Embedded: [
-    { name: 'ESP32', icon: <SiArduino /> },
+  'Embedded Systems': [
+    { name: 'ESP32', icon: <SiEspressif /> },
     { name: 'Arduino', icon: <SiArduino /> },
+    { name: 'PlatformIO', icon: <SiPlatformio /> },
     { name: 'Raspberry Pi', icon: <SiRaspberrypi /> },
+    { name: 'I2C / SPI / UART', icon: <MdCable /> },
+    { name: 'Sensors & IMU', icon: <MdSensors /> },
+    { name: 'PID Control', icon: null },
     { name: 'Robotics', icon: <FaRobot /> },
+  ],
+  'PCB Design': [
+    { name: 'EasyEDA', icon: <SiEasyeda /> },
+    { name: 'Fusion 360', icon: <SiAutodesk /> },
+    { name: 'Schematic Capture', icon: null },
+    { name: 'PCB Layout & Routing', icon: null },
+    { name: 'Soldering & Prototyping', icon: null },
   ],
   'Tools & Testing': [
     { name: 'Git', icon: <SiGit /> },
