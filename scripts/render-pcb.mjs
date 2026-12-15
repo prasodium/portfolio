@@ -58,17 +58,20 @@ if (outlineFile) {
   }
 }
 
+// The viewer works in mm (board thickness is 1.6 mm), so convert inch exports.
+const k = stackup.top.units === 'in' ? 25.4 : 1;
+
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'top.svg'), stackup.top.svg);
 fs.writeFileSync(path.join(outDir, 'bottom.svg'), stackup.bottom.svg);
 fs.writeFileSync(
   path.join(outDir, 'board.json'),
   JSON.stringify({
-    units: stackup.top.units,
+    units: 'mm',
     // pcb-stackup viewBox is in 1/1000 of the units: [x, y, width, height]
-    viewBox: stackup.top.viewBox.map((v) => v / 1000),
+    viewBox: stackup.top.viewBox.map((v) => (v / 1000) * k),
     thickness: 1.6,
-    outline: pts.map(([px, py]) => [+px.toFixed(4), +py.toFixed(4)]),
+    outline: pts.map(([px, py]) => [+(px * k).toFixed(4), +(py * k).toFixed(4)]),
   }),
 );
 fs.rmSync(tmp, { recursive: true, force: true });

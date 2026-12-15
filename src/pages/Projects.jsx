@@ -1,12 +1,23 @@
 // src/pages/Projects.jsx
 import React, { Suspense, lazy } from 'react';
-import { FaGithub, FaExternalLinkAlt, FaGoogleDrive } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaGoogleDrive, FaMicrochip } from 'react-icons/fa';
 import { useInView } from 'react-intersection-observer';
 import '../styles/Projects.css';
 
 const PcbViewer = lazy(() => import('../components/PcbViewer'));
 
 const projectsData = [
+  {
+    title: 'ESP32 F450 Flight Controller',
+    model: `${import.meta.env.BASE_URL}pcb/esp32-f450-fc`,
+    design: 'https://oshwlab.com/harprosad3369/project_dcrhtelb',
+    description:
+      'A 60 × 60 mm quadcopter flight controller I designed in EasyEDA to mount straight onto an F450 frame: ESP32 brain, four ESC outputs, a CRSF receiver port, 3S LiPo input with on-board 5 V / 3.3 V regulation, battery voltage and current sensing, USB flashing with BOOT/RST, and a buzzer. Now on Rev D. Rendered from its Gerbers: drag to spin it.',
+    pipeline: 'CRSF receiver → ESP32 flight loop → 4× ESC signals → Motors (3S LiPo, V/I sensing)',
+    techStack: ['EasyEDA', 'PCB Design', 'ESP32', 'Drones', 'Embedded Systems'],
+    initials: 'FC',
+    artClass: 'art-8',
+  },
   {
     title: 'MicroMouse PCB',
     model: `${import.meta.env.BASE_URL}pcb/micromouse`,
@@ -156,6 +167,17 @@ const Projects = () => {
                     title="Design files (Google Drive)"
                   >
                     <FaGoogleDrive />
+                  </a>
+                )}
+                {project.design && (
+                  <a
+                    href={project.design}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Design files"
+                    title="Design files (OSHWLab)"
+                  >
+                    <FaMicrochip />
                   </a>
                 )}
                 {project.url && (
