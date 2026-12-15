@@ -41,9 +41,11 @@ const stackup = await pcbStackup(layers, {
   },
 });
 
-// Board outline as a polygon in mm, straight from the outline layer (EasyEDA uses G01 segments).
+// Board outline in mm, straight from the outline layer (EasyEDA uses G01 segments).
+// Each D02 move starts a new closed loop: the largest is the board edge, the rest
+// are cut-outs (mounting slots etc.).
 const outlineFile = files.find((f) => /\.gko$/i.test(f));
-const pts = [];
+const loops = [];
 if (outlineFile) {
   const src = fs.readFileSync(path.join(tmp, outlineFile), 'utf8');
   const fmt = src.match(/%FSLAX(\d)(\d)Y\d\d\*%/);
@@ -53,10 +55,19 @@ if (outlineFile) {
   for (const m of src.matchAll(/(?:X(-?\d+))?(?:Y(-?\d+))?D0([12])\*/g)) {
     if (m[1] !== undefined) x = Number(m[1]) / scale;
     if (m[2] !== undefined) y = Number(m[2]) / scale;
+    if (m[3] === '2' || !loops.length) loops.push([]);
+    const pts = loops[loops.length - 1];
     const last = pts[pts.length - 1];
     if (!last || Math.hypot(last[0] - x, last[1] - y) > 1e-4) pts.push([x, y]);
   }
 }
+const area = (p) =>
+  Math.abs(p.reduce((a, [x1, y1], i) => {
+    const [x2, y2] = p[(i + 1) % p.length];
+    return a + x1 * y2 - x2 * y1;
+  }, 0)) / 2;
+const sorted = loops.filter((p) => p.length > 2).sort((a, b) => area(b) - area(a));
+const [pts = [], ...holes] = sorted;
 
 // The viewer works in mm (board thickness is 1.6 mm), so convert inch exports.
 const k = stackup.top.units === 'in' ? 25.4 : 1;
@@ -72,6 +83,7 @@ fs.writeFileSync(
     viewBox: stackup.top.viewBox.map((v) => (v / 1000) * k),
     thickness: 1.6,
     outline: pts.map(([px, py]) => [+(px * k).toFixed(4), +(py * k).toFixed(4)]),
+    holes: holes.map((h) => h.map(([px, py]) => [+(px * k).toFixed(4), +(py * k).toFixed(4)])),
   }),
 );
 fs.rmSync(tmp, { recursive: true, force: true });
@@ -79,5 +91,5 @@ fs.rmSync(tmp, { recursive: true, force: true });
 const kb = (f) => (fs.statSync(path.join(outDir, f)).size / 1024).toFixed(0);
 console.log(
   `rendered ${layers.length} layers -> ${outDir} (top ${kb('top.svg')} KB, bottom ${kb('bottom.svg')} KB, ` +
-    `${pts.length} outline points, ${stackup.top.units})`,
+    `${pts.length} outline points, ${holes.length} cut-outs, ${stackup.top.units})`,
 );

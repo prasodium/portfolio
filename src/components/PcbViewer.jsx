@@ -1,9 +1,18 @@
 // src/components/PcbViewer.jsx
 // Auto-rotating, drag-to-spin 3D PCB built from Gerber renders.
-// Expects <src>/board.json, <src>/top.svg and <src>/bottom.svg (see scripts/render-pcb.mjs).
+// Expects <src>/board.json, <src>/top.svg and <src>/bottom.svg (see scripts/render-pcb.mjs),
+// plus an optional components GLB named in board.json (see scripts/obj-to-glb.mjs).
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+
+const loadComponents = (url) => {
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  return loader.loadAsync(url).then((gltf) => gltf.scene);
+};
 
 const TEXTURE_WIDTH = 2048;
 
@@ -86,13 +95,16 @@ const PcbViewer = ({ src, label }) => {
       const board = await fetch(`${src}/board.json`).then((r) => r.json());
       const [vx, vy, vw, vh] = board.viewBox;
       const aniso = renderer.capabilities.getMaxAnisotropy();
-      const [topTex, bottomTex] = await Promise.all([
+      const [topTex, bottomTex, parts] = await Promise.all([
         loadSvgTexture(`${src}/top.svg`, vh / vw, aniso),
         loadSvgTexture(`${src}/bottom.svg`, vh / vw, aniso),
+        board.components ? loadComponents(`${src}/${board.components}`).catch(() => null) : null,
       ]);
       if (disposed) return;
 
-      const shape = new THREE.Shape(board.outline.map(([x, y]) => new THREE.Vector2(x, y)));
+      const toPts = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+      const shape = new THREE.Shape(toPts(board.outline));
+      (board.holes ?? []).forEach((h) => shape.holes.push(new THREE.Path(toPts(h))));
       const t = board.thickness;
 
       const faceMat = (map) =>
@@ -118,6 +130,7 @@ const PcbViewer = ({ src, label }) => {
 
       const pcb = new THREE.Group();
       pcb.add(top, bottom, edge);
+      if (parts) pcb.add(parts); // already in the board's mm frame
       // Centre the board and lay it flat (Gerber +Y becomes "away from the viewer").
       pcb.position.set(-(vx + vw / 2), -(vy + vh / 2), 0);
       const holder = new THREE.Group();
