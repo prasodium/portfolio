@@ -139,8 +139,11 @@ const PcbViewer = ({ src, label }) => {
       scene.add(holder);
       disposables.push(topTex, bottomTex);
 
-      // Fit the whole board in view from a 3/4 angle, whatever the card's aspect ratio.
-      const size = Math.hypot(vw, vh, t);
+      // Fit the whole board, plus any parts that overhang it (e.g. wheels), in view from a
+      // 3/4 angle, whatever the card's aspect ratio.
+      const box = new THREE.Box3().setFromObject(holder);
+      const ext = box.getSize(new THREE.Vector3());
+      const size = Math.max(Math.hypot(vw, vh, t), Math.hypot(ext.x, ext.y, ext.z));
       const fov = THREE.MathUtils.degToRad(camera.fov);
       const dist = (size / 2 / Math.tan(fov / 2)) * Math.max(1, 1.05 / camera.aspect);
       camera.position.copy(new THREE.Vector3(0.35, 0.8, 0.75).normalize().multiplyScalar(dist));

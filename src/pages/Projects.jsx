@@ -23,7 +23,7 @@ const projectsData = [
     model: `${import.meta.env.BASE_URL}pcb/micromouse`,
     files: 'https://drive.google.com/drive/folders/1ctNjFcWI34YPBgGUiRdpDJIsOJ-hwXBF?usp=sharing',
     description:
-      'A two-layer PCB I designed in EasyEDA for a micromouse maze-solving robot: ESP32 module, five IR wall-sensor inputs, a motor driver with connectors for two encoder motors, battery input with on-board power regulation, buzzer and buttons. Rendered here straight from the Gerber files: drag to spin it.',
+      'A two-layer PCB I designed in EasyEDA for a micromouse maze-solving robot: ESP32 module, five IR wall-sensor inputs, a motor driver with connectors for two encoder motors, battery input with on-board power regulation, buzzer and buttons. Now on v2, shown with its full 3D model: components, motors and wheels on the board rendered from its Gerbers. Drag to spin it.',
     pipeline: 'Schematic → Placement → 2-layer routing → Gerbers → Fabrication',
     techStack: ['EasyEDA', 'PCB Design', 'ESP32', 'Embedded Systems'],
     initials: 'MM',
