@@ -4,8 +4,8 @@ import { FaUsers, FaMicrochip, FaCode, FaGithub } from 'react-icons/fa';
 import '../styles/About.css'; // Import the CSS for styling
 
 const facts = [
-  { icon: <FaCode />, label: 'Full-Stack SDE', detail: 'React, TypeScript, Node' },
-  { icon: <FaMicrochip />, label: 'Embedded + Edge AI', detail: 'ESP32, Raspberry Pi' },
+  { icon: <FaMicrochip />, label: 'Embedded + Robotics', detail: 'C/C++, ESP32, PCB design' },
+  { icon: <FaCode />, label: 'Full-Stack + AI', detail: 'React, Node, Python' },
   { icon: <FaUsers />, label: 'CYBORG President', detail: '120+ member robotics club' },
   { icon: <FaGithub />, label: 'Open Source', detail: '40+ repos on GitHub' },
 ];
@@ -16,11 +16,16 @@ const About = () => {
       <h2 className="section-heading">About Me</h2>
       <div className="about-content">
         <p>
-          I'm a Computer Science undergrad at NIT Rourkela who builds full-stack
-          products end to end, with a focus on shipping AI-powered features.
-          I integrate LLMs into real products: AI storefronts, mock interview
-          practice, voice-driven robots. I also work close to the hardware, with
-          embedded C++ on ESP32 and edge AI on Raspberry Pi.
+          I built my first circuit in Class 8: an infrared proximity sensor,
+          soldered by hand. It failed four or five times before it worked, and I've
+          been hooked on electronics ever since. Today I design PCBs, write embedded
+          C++ for ESP32 and build robots.
+        </p>
+        <p>
+          I'm also a Computer Science undergrad at NIT Rourkela, so I build the
+          software around the hardware too: IoT dashboards, full-stack apps and AI
+          features. My favorite projects are where the two meet, like using a small
+          neural network to help a robot keep its balance.
         </p>
         <p>
           Beyond the code, I lead CYBORG, our 120+ member robotics club, where I
@@ -28,8 +33,9 @@ const About = () => {
           around me. Building things that delight is kind of the point.
         </p>
         <p className="about-current">
-          Currently in my final year at NIT Rourkela and open to full-time
-          Software Engineer roles.
+          Currently in my final year at NIT Rourkela and looking for a full-time
+          embedded systems or robotics role from June 2027. Also open to software
+          engineering roles, and to relocating to Europe.
         </p>
 
         <div className="about-facts">

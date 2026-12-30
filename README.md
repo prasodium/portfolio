@@ -4,7 +4,7 @@
 
 # Harprosad Mandal Portfolio
 
-A personal portfolio for a full-stack developer who builds things for the web.
+A personal portfolio for an embedded systems and robotics engineer who also builds software.
 
 <p>
   <img src="https://img.shields.io/badge/platform-web-64ffda?style=flat-square&labelColor=112240" alt="Platform: web">
@@ -70,11 +70,11 @@ A single-page portfolio built with React and Vite. It introduces the developer, 
 
 ### Hero Section
 
-A full-height landing section with a WebGL particle background. A typewriter line cycles through "AI-Powered Products", "Full-Stack Apps" and "Embedded Systems", and the "View My Work" button scrolls to the projects. A secondary button links to the GitHub profile.
+A full-height landing section with a WebGL particle background. A typewriter line cycles through "Embedded Systems", "Robots" and "AI-Powered Products", and the "View My Work" button scrolls to the projects. A secondary button links to the GitHub profile.
 
 ### About Section
 
-An introduction covering full-stack AI products and embedded work, plus a "currently" line (final year at NIT Rourkela, open to full-time SDE roles) and four fact cards (full-stack SDE, embedded + edge AI, CYBORG presidency, open source).
+An introduction covering embedded and robotics work and the software around it, plus a "currently" line (final year at NIT Rourkela, looking for embedded or robotics roles from June 2027, open to software roles) and four fact cards (embedded + robotics, full-stack + AI, CYBORG presidency, open source).
 
 ### Experience Section
 
@@ -82,11 +82,11 @@ A vertical timeline of work experience and leadership: BlueCurrent internship, E
 
 ### Skills Section
 
-Six cards (Languages, Frontend & Desktop, Backend & Data, AI & ML, Embedded, Tools & Testing), each listing real technologies with brand icons.
+Seven cards (Embedded Systems, PCB Design, Languages, AI & ML, Backend & Data, Frontend & Desktop, Tools & Testing), each listing real technologies with brand icons.
 
 ### Projects Section
 
-Cards with generated CSS art headers (no external images), real descriptions, "how it works" pipelines, technology lists and links to the GitHub source. On wide screens the layout alternates sides from card to card. Cards are generated from a data array, so adding a project does not require changing the markup.
+Cards with 3D board models, a local picture or generated CSS art headers (no external images), real descriptions, "how it works" pipelines, technology lists and links to the GitHub source. On wide screens the layout alternates sides from card to card. Cards are generated from a data array, so adding a project does not require changing the markup.
 
 ### GitHub Section
 

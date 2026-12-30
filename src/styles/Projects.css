@@ -110,6 +110,19 @@
 .art-7 { background: linear-gradient(135deg, #0a0a0a 0%, #1f2937 50%, #0a84ff 100%); }
 .art-8 { background: radial-gradient(ellipse at center, #12324a 0%, #0a192f 75%); }
 
+/* Optional picture instead of initials */
+.project-art-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-art-image + .project-art-repo {
+  position: absolute;
+  bottom: 12px;
+}
+
 /* --- 3D PCB viewer card art --- */
 .project-art-3d { min-height: 300px; cursor: grab; }
 .project-art-3d:active { cursor: grabbing; }

@@ -6,16 +6,38 @@ import { MdSensors, MdCable } from 'react-icons/md';
 import '../styles/Skills.css';
 
 const skills = {
+  'Embedded Systems': [
+    { name: 'ESP32', icon: <SiEspressif /> },
+    { name: 'Arduino', icon: <SiArduino /> },
+    { name: 'PlatformIO', icon: <SiPlatformio /> },
+    { name: 'Raspberry Pi', icon: <SiRaspberrypi /> },
+    { name: 'I2C / SPI / UART', icon: <MdCable /> },
+    { name: 'Sensors & IMU', icon: <MdSensors /> },
+    { name: 'FreeRTOS', icon: null },
+    { name: 'LoRa', icon: null },
+    { name: 'PID Control', icon: null },
+    { name: 'Robotics', icon: <FaRobot /> },
+  ],
+  'PCB Design': [
+    { name: 'EasyEDA', icon: <SiEasyeda /> },
+    { name: 'Fusion 360', icon: <SiAutodesk /> },
+    { name: 'Schematic Capture', icon: null },
+    { name: 'PCB Layout & Routing', icon: null },
+    { name: 'Soldering & Prototyping', icon: null },
+  ],
   Languages: [
+    { name: 'C / C++', icon: <SiCplusplus /> },
     { name: 'TypeScript', icon: <SiTypescript /> },
     { name: 'JavaScript', icon: <SiJavascript /> },
     { name: 'Python', icon: <SiPython /> },
-    { name: 'C / C++', icon: <SiCplusplus /> },
     { name: 'SQL', icon: null },
   ],
-  'Frontend & Desktop': [
-    { name: 'React', icon: <SiReact /> },
-    { name: 'Electron', icon: <SiElectron /> },
+  'AI & ML': [
+    { name: 'OpenAI API', icon: <SiOpenai /> },
+    { name: 'LangChain', icon: <SiLangchain /> },
+    { name: 'RAG', icon: null },
+    { name: 'TensorFlow', icon: null },
+    { name: 'Prompt Engineering', icon: null },
   ],
   'Backend & Data': [
     { name: 'Node.js', icon: <SiNodedotjs /> },
@@ -26,28 +48,9 @@ const skills = {
     { name: 'SQLite', icon: <SiSqlite /> },
     { name: 'Prisma', icon: <SiPrisma /> },
   ],
-  'AI & ML': [
-    { name: 'OpenAI API', icon: <SiOpenai /> },
-    { name: 'LangChain', icon: <SiLangchain /> },
-    { name: 'RAG', icon: null },
-    { name: 'Prompt Engineering', icon: null },
-  ],
-  'Embedded Systems': [
-    { name: 'ESP32', icon: <SiEspressif /> },
-    { name: 'Arduino', icon: <SiArduino /> },
-    { name: 'PlatformIO', icon: <SiPlatformio /> },
-    { name: 'Raspberry Pi', icon: <SiRaspberrypi /> },
-    { name: 'I2C / SPI / UART', icon: <MdCable /> },
-    { name: 'Sensors & IMU', icon: <MdSensors /> },
-    { name: 'PID Control', icon: null },
-    { name: 'Robotics', icon: <FaRobot /> },
-  ],
-  'PCB Design': [
-    { name: 'EasyEDA', icon: <SiEasyeda /> },
-    { name: 'Fusion 360', icon: <SiAutodesk /> },
-    { name: 'Schematic Capture', icon: null },
-    { name: 'PCB Layout & Routing', icon: null },
-    { name: 'Soldering & Prototyping', icon: null },
+  'Frontend & Desktop': [
+    { name: 'React', icon: <SiReact /> },
+    { name: 'Electron', icon: <SiElectron /> },
   ],
   'Tools & Testing': [
     { name: 'Git', icon: <SiGit /> },

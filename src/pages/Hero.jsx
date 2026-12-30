@@ -14,13 +14,13 @@ const Hero = () => {
         </h1>
 
         <h2 className="hero-subheadline">
-          Software Engineer building full-stack products end to end, with a focus on shipping AI-powered features.
+          Embedded systems and robotics engineer. I design the PCB, write the firmware, and build the software around it.
         </h2>
 
         <p className="hero-description">
           <span className="hero-description-text">I build</span>
           <RotatingText
-            texts={['AI-Powered Products', 'Full-Stack Apps', 'Embedded Systems']}
+            texts={['Embedded Systems', 'Robots', 'AI-Powered Products']}
             mainClassName="px-3 bg-[var(--accent-color)] text-[var(--dark-bg)] rounded-md inline-block align-middle"
             splitLevelClassName="overflow-hidden"
             initial={{ y: '100%' }}

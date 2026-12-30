@@ -40,6 +40,27 @@ const projectsData = [
     artClass: 'art-5',
   },
   {
+    title: '2mi, the Balancing Robot',
+    repo: 'prasodium/balance-bot',
+    url: 'https://prasodium.github.io/balance-bot-site/',
+    image: `${import.meta.env.BASE_URL}projects/2mi.webp`,
+    description:
+      'An open-source two-wheeled robot designed around an ESP32-S3: 3D-printable body, wiring, firmware and a simulator that runs the same control code. A small neural network adds corrections on top of a PID controller. After a hard knock in simulation, 291 of 300 robots stayed balanced with it, against 174 with PID alone. Tested in simulation so far; the physical build is next.',
+    pipeline: 'IMU + encoders → PID + CNN correction → Motor driver → Balance',
+    techStack: ['C++', 'ESP32-S3', 'PID Control', 'CNN', 'Python', '3D Design'],
+    initials: '2mi',
+    artClass: 'art-8',
+  },
+  {
+    title: 'Edge Fire Detection',
+    description:
+      'Real-time edge AI fire and smoke detection for Raspberry Pi 5: lightweight YOLO models on CPU-only ONNX Runtime with temporal verification to cut false alarms.',
+    pipeline: 'Camera → Lightweight YOLO → ONNX Runtime → Temporal verification → Alert',
+    techStack: ['Python', 'YOLO', 'ONNX Runtime', 'Raspberry Pi'],
+    initials: 'EF',
+    artClass: 'art-6',
+  },
+  {
     title: 'MacGuard',
     repo: 'prasodium/MacGuard',
     url: 'https://prasodium.github.io/macguard-website/',
@@ -80,16 +101,6 @@ const projectsData = [
     initials: 'RF',
     artClass: 'art-3',
   },
-  {
-    title: 'edge-fire-detection',
-    repo: 'prasodium/edge-fire-detection',
-    description:
-      'Real-time edge AI fire and smoke detection for Raspberry Pi 5: lightweight YOLO models on CPU-only ONNX Runtime with temporal verification to cut false alarms.',
-    pipeline: 'Camera → Lightweight YOLO → ONNX Runtime → Temporal verification → Alert',
-    techStack: ['Python', 'YOLO', 'ONNX Runtime', 'Raspberry Pi'],
-    initials: 'EF',
-    artClass: 'art-6',
-  },
 ];
 
 const ModelArt = ({ project }) => {
@@ -110,6 +121,13 @@ const ModelArt = ({ project }) => {
 
 const ProjectArt = ({ project }) => {
   if (project.model) return <ModelArt project={project} />;
+  if (!project.repo) {
+    return (
+      <div className={`project-art ${project.artClass}`} aria-hidden="true">
+        <span className="project-art-initials">{project.initials}</span>
+      </div>
+    );
+  }
   return (
     <a
       className={`project-art ${project.artClass}`}
@@ -118,7 +136,11 @@ const ProjectArt = ({ project }) => {
       rel="noopener noreferrer"
       aria-label={`${project.title} on GitHub`}
     >
-      <span className="project-art-initials">{project.initials}</span>
+      {project.image ? (
+        <img className="project-art-image" src={project.image} alt="" loading="lazy" />
+      ) : (
+        <span className="project-art-initials">{project.initials}</span>
+      )}
       <span className="project-art-repo">{project.repo}</span>
     </a>
   );
@@ -129,7 +151,7 @@ const Projects = () => {
     <section id="projects" className="section">
       <h2 className="section-heading">Featured Projects</h2>
       <p className="section-subheading">
-        Real things I built and shipped, sourced straight from my GitHub.
+        Hardware and robotics first, then software.
       </p>
       <div className="projects-grid">
         {projectsData.map((project) => (
