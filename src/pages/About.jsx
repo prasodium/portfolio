@@ -35,7 +35,7 @@ const About = () => {
         <p className="about-current">
           Currently in my final year at NIT Rourkela and looking for a full-time
           embedded systems or robotics role from June 2027. Also open to software
-          engineering roles, and to relocating to Europe.
+          engineering roles.
         </p>
 
         <div className="about-facts">
