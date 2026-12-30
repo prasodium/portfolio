@@ -61,6 +61,16 @@ const projectsData = [
     artClass: 'art-6',
   },
   {
+    title: 'Docs ChatBot',
+    repo: 'prasodium/docs-chatbot',
+    description:
+      'A RAG chatbot that answers questions only from an organization\'s own documents. Every answer is checked against the passages it cites, unsupported answers are refused, and repeat questions are served from a saved-answer cache without another API call.',
+    pipeline: 'Question → Answer cache → Chroma search → OpenAI API → Citation check → Streamed answer',
+    techStack: ['Python', 'FastAPI', 'React', 'Chroma', 'OpenAI API'],
+    initials: 'DC',
+    artClass: 'art-4',
+  },
+  {
     title: 'PhotoShort',
     repo: 'prasodium/PhotoShort',
     description:
