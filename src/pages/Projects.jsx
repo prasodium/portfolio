@@ -61,34 +61,13 @@ const projectsData = [
     artClass: 'art-6',
   },
   {
-    title: 'MacGuard',
-    repo: 'prasodium/MacGuard',
-    url: 'https://prasodium.github.io/macguard-website/',
+    title: 'PhotoShort',
+    repo: 'prasodium/PhotoShort',
     description:
-      'A native macOS anti-theft utility: while armed it watches the charger, and if unplugged it sounds an alarm, locks the screen, grabs the Mac\'s location and emails you instantly, then guides recovery with Find My.',
-    pipeline: 'Armed → Charger unplugged → Alarm + screen lock → Location → Email alert → Find My recovery',
-    techStack: ['Swift', 'SwiftUI', 'macOS', 'Brevo API'],
-    initials: 'MG',
-    artClass: 'art-7',
-  },
-  {
-    title: 'RetailFlow',
-    repo: 'prasodium/RetailFlow',
-    description:
-      'An AI-powered full-stack retail platform: customer storefront with AI recommendations plus a POS and inventory admin dashboard, with JWT auth and role-based permissions.',
-    pipeline: 'Browse → AI recommendations → Cart → Checkout → POS sale → Inventory sync',
-    techStack: ['React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'OpenAI'],
-    initials: 'RF',
-    artClass: 'art-1',
-  },
-  {
-    title: 'AI Interviewer',
-    repo: 'prasodium/ai-interviewer',
-    description:
-      'A desktop app that turns a resume, job description, role and experience level into a personalized mock interview: adaptive questioning, answer evaluation and scoring, with speech-to-text and text-to-speech.',
-    pipeline: 'Resume + JD → Adaptive questions → Voice answers → AI scoring → Study tips',
-    techStack: ['Electron', 'React', 'TypeScript', 'OpenAI API', 'SQLite'],
-    initials: 'AI',
+      'An offline desktop app that sorts thousands of mixed photos into trip and event folders by time, GPS and what they show. It finds duplicates, lets you review and undo every change, and never moves or edits the originals. Runs on macOS, Windows and Linux.',
+    pipeline: 'Scan → Duplicates → Time + GPS + image embeddings → Named folders → Review → Export',
+    techStack: ['Python', 'PyTorch', 'SigLIP', 'PySide6', 'GitHub Actions'],
+    initials: 'PS',
     artClass: 'art-2',
   },
   {
@@ -100,6 +79,17 @@ const projectsData = [
     techStack: ['Electron', 'React', 'TypeScript', 'OpenAI API', 'LaTeX'],
     initials: 'RF',
     artClass: 'art-3',
+  },
+  {
+    title: 'MacGuard',
+    repo: 'prasodium/MacGuard',
+    url: 'https://prasodium.github.io/macguard-website/',
+    description:
+      'A native macOS anti-theft utility: while armed it watches the charger, and if unplugged it sounds an alarm, locks the screen, grabs the Mac\'s location and emails you instantly, then guides recovery with Find My.',
+    pipeline: 'Armed → Charger unplugged → Alarm + screen lock → Location → Email alert → Find My recovery',
+    techStack: ['Swift', 'SwiftUI', 'macOS', 'Brevo API'],
+    initials: 'MG',
+    artClass: 'art-7',
   },
 ];
 
