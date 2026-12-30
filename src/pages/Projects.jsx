@@ -30,16 +30,6 @@ const projectsData = [
     artClass: 'art-8',
   },
   {
-    title: 'nova-bot',
-    repo: 'prasodium/nova-bot',
-    description:
-      'An ESP32 robot car with a cloud LLM brain: sees with a camera, navigates with encoder PID + IMU, obeys voice commands by name, and talks back.',
-    pipeline: 'Camera → Vision LLM planner → FastAPI backend → Encoder PID + IMU → Voice',
-    techStack: ['C++', 'ESP32', 'FastAPI', 'Vision LLM'],
-    initials: 'NB',
-    artClass: 'art-5',
-  },
-  {
     title: '2mi, the Balancing Robot',
     repo: 'prasodium/balance-bot',
     url: 'https://prasodium.github.io/balance-bot-site/',
@@ -50,6 +40,16 @@ const projectsData = [
     techStack: ['C++', 'ESP32-S3', 'PID Control', 'CNN', 'Python', '3D Design'],
     initials: '2mi',
     artClass: 'art-8',
+  },
+  {
+    title: 'nova-bot',
+    repo: 'prasodium/nova-bot',
+    description:
+      'An ESP32 robot car with a cloud LLM brain: sees with a camera, navigates with encoder PID + IMU, obeys voice commands by name, and talks back.',
+    pipeline: 'Camera → Vision LLM planner → FastAPI backend → Encoder PID + IMU → Voice',
+    techStack: ['C++', 'ESP32', 'FastAPI', 'Vision LLM'],
+    initials: 'NB',
+    artClass: 'art-5',
   },
   {
     title: 'Edge Fire Detection',
